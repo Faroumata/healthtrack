@@ -28,4 +28,15 @@ public class Consultation {
 
     @Column(length = 1000)
     private String notes;
+
+
+    // Relation avec Patient
+    @ManyToOne
+    @JoinColumn(name = "patient_id", nullable = false)
+    private Patient patient;
+
+    // Relation avec User (médecin)
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User doctor;
 }

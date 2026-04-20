@@ -22,4 +22,16 @@ public class Medication {
     private String description;
 
     private Integer stock;
+
+
+
+    //  Relation avec Consultation
+    @ManyToOne
+    @JoinColumn(name = "consultation_id", nullable = false)
+    private Consultation consultation;
+
+    //  Relation avec Medication
+    @ManyToOne
+    @JoinColumn(name = "medication_id", nullable = false)
+    private Medication medication;
 }
